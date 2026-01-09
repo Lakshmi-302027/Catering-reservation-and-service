@@ -73,6 +73,6 @@ Catering Reservation and service/
 - User browses `index.html`, chooses menu items via `menu.html`, then reserves and tracks everything via `user.html`.
 
 ## live demo
-- live at :
+- live at : https://silly-fairy-9a5bf7.netlify.app/
 
 
