@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering – User Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header>
+  <div class="navbar container">
+    <div class="nav-brand">Catering.in – User</div>
+    <nav class="nav-links">
+      <a href="index.html">Website</a>
+      <a href="menu.html">Menu Page</a>
+      <a href="#" id="userLogout">Logout</a>
+    </nav>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+
+  <main>
+    <div class="dashboard-wrapper">
+      <aside class="sidebar">
+        <h3>User Dashboard</h3>
+        <a href="#" class="active" data-tab="profileTab">My Profile</a>
+        <a href="#" data-tab="cartTab">My Cart</a>
+        <a href="#" data-tab="ordersTab">My Orders</a>
+        <a href="#" data-tab="transactionsTab">Transactions</a>
+        <a href="#" data-tab="receiptsTab">Receipts</a>
+        <a href="#" data-tab="notificationsTab">Notifications</a>
+        <a href="#" data-tab="paymentsTab">Payments</a>
+      </aside>
+
+      <section class="dashboard-main">
+        <!-- PROFILE -->
+        <div id="profileTab" class="user-tab">
+          <h2 class="section-title">My Profile</h2>
+          <p class="section-subtitle">View your details and assigned catering orders.</p>
+
+          <div class="card" id="profileCard"></div>
+        </div>
+
+        <!-- CART -->
+        <div id="cartTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">My Cart</h2>
+          <p class="section-subtitle">Review your selected menu items before placing an order.</p>
+
+          <div class="card">
+            <table class="table" id="cartTable">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p style="margin-top:0.75rem;">
+              <strong>Cart Total:</strong> <span id="cartTotal">₹0</span>
+            </p>
+            <button class="btn btn-primary" id="placeOrderBtn" style="margin-top:0.75rem;">
+              Place Order & Link to Reservation
+            </button>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div id="ordersTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">My Orders</h2>
+          <p class="section-subtitle">Track order status, timings and catering plans.</p>
+
+          <div class="card">
+            <table class="table" id="userOrdersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TRANSACTIONS -->
+        <div id="transactionsTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">Order Transactions</h2>
+          <p class="section-subtitle">View payments and transaction history.</p>
+
+          <div class="card">
+            <table class="table" id="transactionsTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECEIPTS -->
+        <div id="receiptsTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">Receipts</h2>
+          <p class="section-subtitle">View and download receipts issued by admin.</p>
+
+          <div class="card">
+            <div class="input-group">
+              <label>Search Receipts</label>
+              <input type="text" id="searchReceipts" placeholder="Search by order or status" />
+            </div>
+            <table class="table" id="receiptsTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Download</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div id="notificationsTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">Notifications</h2>
+          <p class="section-subtitle">Event, billing and schedule updates from admin.</p>
+
+          <div class="card">
+            <table class="table" id="userNotificationsTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Message</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="paymentsTab" class="user-tab" style="display:none;">
+          <h2 class="section-title">Payments</h2>
+          <p class="section-subtitle">Pay pending bills using multiple payment methods.</p>
+
+          <form id="paymentForm" class="card">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label for="pay_bill_id">Bill / Order ID</label>
+                <input type="text" id="pay_bill_id" required />
+              </div>
+              <div class="input-group">
+                <label for="pay_amount">Amount (₹)</label>
+                <input type="number" id="pay_amount" min="0" required />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="pay_method">Payment Method</label>
+              <select id="pay_method">
+                <option value="upi">UPI</option>
+                <option value="card">Card</option>
+                <option value="netbanking">Net Banking</option>
+                <option value="cash">Cash on Event</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Make Payment (Demo)
+            </button>
+          </form>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>

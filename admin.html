@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering – Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+ 
+<header>
+  <div class="navbar container">
+    <div class="nav-brand">Catering.in – Admin</div>
+    <nav class="nav-links">
+      <a href="index.html">Website</a>
+      <a href="menu.html">Menu Page</a>
+      <a href="#" id="adminLogout">Logout</a>
+    </nav>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <div class="dashboard-wrapper">
+      <aside class="sidebar">
+        <h3>Admin Dashboard</h3>
+        <a href="#" class="active" data-tab="menuAdminTab">Menu</a>
+        <a href="#" data-tab="servicesAdminTab">Services</a>
+        <a href="#" data-tab="slotsAdminTab">Reservation Timings</a>
+        <a href="#" data-tab="ordersAdminTab">Orders</a>
+        <a href="#" data-tab="plansAdminTab">Catering Plans</a>
+        <a href="#" data-tab="billingAdminTab">Billing & Receipts</a>
+        <a href="#" data-tab="notificationsAdminTab">Notifications</a>
+        <a href="#" data-tab="reviewsAdminTab">Reviews</a>
+      </aside>
+
+      <section class="dashboard-main">
+        <!-- MENU MANAGEMENT -->
+        <div id="menuAdminTab" class="admin-tab">
+          <h2 class="section-title">Menu Management</h2>
+          <p class="section-subtitle">Add, edit, delete menu items with categories, pricing and images.</p>
+
+          <form id="adminMenuForm" class="card">
+            <div class="grid grid-3">
+              <div class="input-group">
+                <label for="menu_name">Item Name</label>
+                <input type="text" id="menu_name" required />
+              </div>
+              <div class="input-group">
+                <label for="menu_category">Category</label>
+                <select id="menu_category">
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="dinner">Dinner</option>
+                  <option value="snacks">Snacks</option>
+                  <option value="drinks">Drinks</option>
+                  <option value="dessert">Dessert</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="menu_type">Type</label>
+                <select id="menu_type">
+                  <option value="starter">Starter</option>
+                  <option value="main">Main</option>
+                  <option value="drink">Drink</option>
+                  <option value="dessert">Dessert</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="menu_price">Price / plate (₹)</label>
+                <input type="number" id="menu_price" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="menu_desc">Description</label>
+                <input type="text" id="menu_desc" />
+              </div>
+              <div class="input-group">
+                <label for="menu_image_url">Image URL</label>
+                <input 
+                  type="url" 
+                  id="menu_image_url" 
+                  placeholder="https://example.com/image.jpg"
+                  help="Paste image URL from Pexels, Unsplash, or your server" 
+                />
+              </div>
+              <div class="input-group">
+                <label for="menu_is_veg">Vegetarian?</label>
+                <select id="menu_is_veg">
+                  <option value="true">Yes</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Save Item
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <div class="input-group">
+              <label>Search Menu</label>
+              <input type="text" id="searchMenu" placeholder="Search by name, category or type" />
+            </div>
+            <table class="table" id="menuTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Veg</th>
+                  <th>Image</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SERVICES MANAGEMENT -->
+        <div id="servicesAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Service Management</h2>
+          <p class="section-subtitle">Create and manage service offerings used in reservations.</p>
+
+          <form id="servicesForm" class="card">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label for="service_name">Service Name</label>
+                <input type="text" id="service_name" required />
+              </div>
+              <div class="input-group">
+                <label for="service_desc">Description</label>
+                <input type="text" id="service_desc" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Save Service
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="table" id="servicesTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RESERVATION TIMINGS -->
+        <div id="slotsAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Reservation Timings</h2>
+          <p class="section-subtitle">Configure slots for event reservations.</p>
+
+          <form id="slotsForm" class="card">
+            <div class="grid grid-3">
+              <div class="input-group">
+                <label for="slot_name">Slot Name</label>
+                <input type="text" id="slot_name" placeholder="Morning Slot" required />
+              </div>
+              <div class="input-group">
+                <label for="slot_start">Start Time</label>
+                <input type="time" id="slot_start" required />
+              </div>
+              <div class="input-group">
+                <label for="slot_end">End Time</label>
+                <input type="time" id="slot_end" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Save Slot
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="table" id="slotsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div id="ordersAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Orders & Requests</h2>
+          <p class="section-subtitle">View order requests, approve, reject and manage timings.</p>
+
+          <div class="card">
+            <div class="input-group">
+              <label>Search / Filter</label>
+              <input type="text" id="searchOrders" placeholder="Search by user, date or status" />
+            </div>
+            <table class="table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CATERING PLANS -->
+        <div id="plansAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Catering Plans</h2>
+          <p class="section-subtitle">Create event-wise catering plans after approval.</p>
+
+          <form id="planForm" class="card">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label for="plan_order_id">Order ID</label>
+                <input type="text" id="plan_order_id" required />
+              </div>
+              <div class="input-group">
+                <label for="plan_notes">Plan Notes</label>
+                <textarea id="plan_notes" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Save Plan
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="table" id="plansTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Notes</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BILLING -->
+        <div id="billingAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Billing & Receipts</h2>
+          <p class="section-subtitle">Create bills and assign payments to users.</p>
+
+          <form id="billForm" class="card">
+            <div class="grid grid-3">
+              <div class="input-group">
+                <label for="bill_order_id">Order ID</label>
+                <input type="text" id="bill_order_id" required />
+              </div>
+              <div class="input-group">
+                <label for="bill_amount">Amount (₹)</label>
+                <input type="number" id="bill_amount" min="0" required />
+              </div>
+              <div class="input-group">
+                <label for="bill_status">Payment Status</label>
+                <select id="bill_status">
+                  <option value="pending">Pending</option>
+                  <option value="paid">Paid</option>
+                  <option value="partial">Partial</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="bill_notes">Notes</label>
+              <textarea id="bill_notes"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Create / Update Bill
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="table" id="billsTable">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        <div id="notificationsAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Notifications</h2>
+          <p class="section-subtitle">Send updates to all reservation holders.</p>
+
+          <form id="notificationForm" class="card">
+            <div class="input-group">
+              <label for="notif_title">Title</label>
+              <input type="text" id="notif_title" required />
+            </div>
+            <div class="input-group">
+              <label for="notif_message">Message</label>
+              <textarea id="notif_message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Send Notification
+            </button>
+          </form>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <table class="table" id="notificationsTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Message</th>
+                  <th>Sent At</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REVIEWS -->
+        <div id="reviewsAdminTab" class="admin-tab" style="display:none;">
+          <h2 class="section-title">Reviews</h2>
+          <p class="section-subtitle">Moderate reviews and display on homepage.</p>
+
+          <div class="card">
+            <table class="table" id="reviewsAdminTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Rating</th>
+                  <th>Message</th>
+                  <th>Visible</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

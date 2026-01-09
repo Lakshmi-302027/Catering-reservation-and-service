@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering – Login / Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header>
+    <div class="navbar container">
+      <div class="nav-brand">Catering.in</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+      </nav>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container" style="max-width:600px;">
+        <h2 class="section-title">Login / Register</h2>
+        <p class="section-subtitle">
+          Use demo credentials or create a new account as user or admin.
+        </p>
+
+        <div class="card">
+          <div class="chips" style="margin-bottom:1rem;">
+            <button type="button" class="chip active" id="tabLoginBtn">Login</button>
+            <button type="button" class="chip" id="tabRegisterBtn">Register</button>
+          </div>
+
+          <!-- LOGIN -->
+          <form id="loginForm">
+            <div class="input-group">
+              <label for="login_email">Email</label>
+              <input type="email" id="login_email" required />
+            </div>
+            <div class="input-group">
+              <label for="login_password">Password</label>
+              <input type="password" id="login_password" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Login
+            </button>
+
+            <p style="font-size:0.8rem; margin-top:1rem;">
+              Demo Admin: admin@catering.in / Admin@123<br />
+              Demo User: user@catering.in / User@123
+            </p>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="registerForm" style="display:none;">
+            <div class="input-group">
+              <label for="reg_full_name">Full Name</label>
+              <input type="text" id="reg_full_name" required />
+            </div>
+            <div class="input-group">
+              <label for="reg_phone">Phone</label>
+              <input type="tel" id="reg_phone" required />
+            </div>
+            <div class="input-group">
+              <label for="reg_email">Email</label>
+              <input type="email" id="reg_email" required />
+            </div>
+            <div class="input-group">
+              <label for="reg_password">Password</label>
+              <input type="password" id="reg_password" required />
+            </div>
+            <div class="input-group">
+              <label for="reg_role">Register As</label>
+              <select id="reg_role">
+                <option value="user">User (Customer)</option>
+                <option value="admin">Catering Owner (Admin)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem;">
+              Register
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Catering.in
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

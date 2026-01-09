@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering – Menu Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header>
+    <div class="navbar container">
+      <div class="nav-brand">Catering.in – Menu</div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#" id="menuDashboardLink" style="display:none; color:#b43b1e; font-weight:600;">Dashboard</a>
+        <a href="login.html" id="menuAuthLink">Login</a>
+      </nav>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h2 class="section-title">Menu & Live Summary</h2>
+        <p class="section-subtitle">
+          Choose breakfast, lunch and dinner items; summary will update live and sync with reservation.
+        </p>
+
+        <div class="chips" id="menuFilters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="breakfast">Breakfast</button>
+          <button class="chip" data-filter="lunch">Lunch</button>
+          <button class="chip" data-filter="dinner">Dinner</button>
+          <button class="chip" data-filter="snacks">Snacks</button>
+          <button class="chip" data-filter="drinks">Drinks</button>
+          <button class="chip" data-filter="dessert">Desserts</button>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:1.5rem;" id="menuItemsGrid"></div>
+      </div>
+
+      <div class="container" style="margin-top:2rem;">
+        <div class="grid grid-2">
+          <!-- ITEM SUMMARY -->
+          <div class="card summary-panel">
+            <h3 class="card-title">Selected Items Summary</h3>
+            <div id="menuSummaryItems" style="margin-top:0.75rem;"></div>
+            <hr style="margin:0.75rem 0;" />
+            <p><strong>Total (Estimated):</strong> <span id="menuSummaryTotal">₹0</span></p>
+          </div>
+
+          <!-- INFO -->
+          <div class="card">
+            <h3 class="card-title">Next Step</h3>
+            <p style="font-size:0.9rem;">
+              After finalizing your menu, go to the reservation section on the homepage and submit event details. The summary here will be attached to your reservation and visible to admin.
+            </p>
+            <button class="btn btn-primary" style="margin-top:0.75rem;" onclick="window.location.href='index.html#reservation'">
+              Go to Reservation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ITEM MODAL -->
+  <div class="modal-backdrop" id="itemModalBackdrop">
+    <div class="modal">
+      <h3 id="modalItemName"></h3>
+      <p id="modalItemDesc" style="margin:0.25rem 0 0.5rem;"></p>
+      <p><span id="modalItemCategory"></span> • <span id="modalItemType"></span></p>
+      <p style="margin-top:0.5rem;"><strong>Price:</strong> <span id="modalItemPrice"></span></p>
+
+      <div class="menu-actions" style="margin-top:0.75rem;">
+        <label>Quantity:</label>
+        <input type="number" id="modalQty" class="qty-input" min="1" value="10" />
+        <button class="btn btn-primary" id="modalAddToCartBtn">Add to Summary</button>
+      </div>
+
+      <button class="btn" style="margin-top:0.75rem;" onclick="closeItemModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="menu.js"></script>
+</body>
+</html>

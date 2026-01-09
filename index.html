@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catering – Indian Catering Reservation & Ordering</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header>
+    <div class="navbar container">
+      <div class="nav-brand">Catering.in</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#blog">Chefs</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#reservation">Reservation</a>
+        <a href="menu.html">Menu Page</a>
+        <a href="#" id="dashboardLink" style="display:none; color:#b43b1e; font-weight:600;">Dashboard</a>
+        <a href="login.html" id="navAuth">Login</a>
+ 
+      </nav>
+      <div class="nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="hero">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg" alt="Wedding Buffet" />
+          <div class="hero-content">
+            <h1 class="hero-title">Traditional Indian Catering For Every Occasion</h1>
+            <p class="hero-subtitle">
+              From weddings to homely poojas, curate authentic regional menus with live counters and personalized service.
+            </p>
+            <button class="btn btn-primary" onclick="scrollToSection('reservation')">
+              Reserve Catering
+            </button>
+            <button class="btn btn-outline" onclick="window.location.href='menu.html'">
+              Explore Menu
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg" alt="Buffet Spread" />
+          <div class="hero-content">
+            <h1 class="hero-title">Bulk Orders Made Simple</h1>
+            <p class="hero-subtitle">
+              Choose number of guests, time slot, and cuisine; the kitchen and service teams handle the rest.
+            </p>
+            <button class="btn btn-primary" onclick="scrollToSection('menu')">
+              View Signature Dishes
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-slide">
+          <img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg" alt="Indian Thali" />
+          <div class="hero-content">
+            <h1 class="hero-title">Rural Flavours, Global Reach</h1>
+            <p class="hero-subtitle">
+              Empower rural caterers to showcase local recipes, millet-based menus, and home-style cooking to the world.
+            </p>
+            <button class="btn btn-primary" onclick="window.location.href='login.html'">
+              Login / Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Catering.in</h2>
+        <p class="section-subtitle">
+          A modern portal to connect local Indian caterers with customers across towns and cities.
+        </p>
+
+        <div class="grid grid-2">
+          <div>
+            <p>
+              Catering.in lets catering owners upload their menus, manage reservations, and receive payments online while preserving traditional flavours and regional food culture.
+            </p>
+            <p>
+              Customers can plan events end-to-end, from customizing menu packages to selecting time slots, without multiple phone calls or visits.
+            </p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Why Choose Us</h3>
+            <ul style="margin-top:0.5rem; padding-left:1rem; font-size:0.9rem;">
+              <li>Verified regional caterers specializing in vegetarian and non-vegetarian Indian cuisine.</li>
+              <li>Flexible per-plate pricing and guest-based quantities for bulk orders.</li>
+              <li>Live order tracking, billing, and notifications for every reservation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU PREVIEW -->
+    <!-- MENU PREVIEW -->
+<section id="menu">
+  <div class="container">
+    <h2 class="section-title">Signature Menu Highlights</h2>
+    <p class="section-subtitle">
+      Discover some of the most loved Indian dishes frequently requested in events.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card menu-card">
+        <img src="images/South Indian Breakfast Combo.jpg" alt="Breakfast Combo" style="height:180px;" />
+        <h3 class="card-title">South Indian Breakfast Combo</h3>
+        <p>Idli, vada, masala dosa, chutney and sambar for traditional starts.</p>
+        <div class="menu-price">₹150 / plate</div>
+      </div>
+
+      <div class="card menu-card">
+        <img src="images/North Indian Premium Thali.jpg" alt="North Indian Thali" style="height:180px;" />
+        <h3 class="card-title">North Indian Premium Thali</h3>
+        <p>Paneer curry, dal, sabzi, roti, rice, salad and dessert.</p>
+        <div class="menu-price">₹250 / plate</div>
+      </div>
+
+      <div class="card menu-card">
+        <img src="images/Hyderabadi Dum Biryani.jpg" alt="Biryani" style="height:180px;" />
+        <h3 class="card-title">Hyderabadi Dum Biryani</h3>
+        <p>Authentic basmati biryani with raita and mirchi ka salan.</p>
+        <div class="menu-price">₹280 / plate</div>
+      </div>
+
+      <div class="card menu-card">
+        <img src="images/Live Chart Counter.jpg" alt="Chaat" style="height:180px;" />
+        <h3 class="card-title">Live Chaat Counter</h3>
+        <p>Pani puri, dahi puri, sev puri, bhel and more.</p>
+        <div class="menu-price">₹180 / plate</div>
+      </div>
+
+      <div class="card menu-card">
+        <img src="images/Tandoori Platter.jpg" alt="Tandoori" style="height:180px;" />
+        <h3 class="card-title">Tandoori Platter</h3>
+        <p>Paneer tikka, malai tikka and veg seekh kebab.</p>
+        <div class="menu-price">₹260 / plate</div>
+      </div>
+
+      <div class="card menu-card">
+        <img src="images/Indian Desert Bar.jpg" alt="Desserts" style="height:180px;" />
+        <h3 class="card-title">Indian Dessert Bar</h3>
+        <p>Gulab jamun, rasmalai, payasam, kulfi and ice creams.</p>
+        <div class="menu-price">₹160 / plate</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <button class="btn btn-primary" onclick="window.location.href='menu.html'">
+        Explore Full Menu
+      </button>
+    </div>
+  </div>
+</section>
+
+   
+      <!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">
+      Tailored catering services across Indian events and occasions.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <img src="images/wedding catering.jpg" alt="Wedding" />
+        <h3 class="card-title">Wedding Catering</h3>
+        <p>Multi-day wedding packages with regional menus, live counters and sweet counters.</p>
+      </div>
+      <div class="card">
+        <img src="images/corporate events.jpg" alt="Corporate" />
+        <h3 class="card-title">Corporate Events</h3>
+        <p>Buffet or plated service for conferences, seminars and office celebrations.</p>
+      </div>
+      <div class="card">
+        <img src="images/Puja and housewarming.jpg" alt="Pooja" />
+        <h3 class="card-title">Pooja & Housewarming</h3>
+        <p>Pure vegetarian satvik menus with traditional items and prasad options.</p>
+      </div>
+      <div class="card">
+        <img src="images/Birthday and kids' party.jpg" alt="Birthday" />
+        <h3 class="card-title">Birthday & Kids Parties</h3>
+        <p>Snacks, live counters and desserts curated for kids and families.</p>
+      </div>
+      <div class="card">
+        <img src="images/outdoor catering.jpg" alt="Outdoor" />
+        <h3 class="card-title">Outdoor Catering</h3>
+        <p>On-site kitchen and service teams for farmhouses and open lawns.</p>
+      </div>
+      <div class="card">
+        <img src="images/Custom Regional Menus.jpg" alt="Custom Menus" />
+        <h3 class="card-title">Custom Regional Menus</h3>
+        <p>Gujarati, Rajasthani, Andhra, Kerala, Bengali and more on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+   
+   <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <h2 class="section-title">Recent Events</h2>
+        <p class="section-subtitle">
+          A glimpse of buffets, decor and live counters from recent celebrations.
+        </p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <img src="images/Royal Wedding Buffet.jpg" alt="Wedding buffet" />
+            <p class="card-meta">Royal wedding buffet – 500 guests</p>
+          </div>
+          <div class="card">
+            <img src="images/corporate lunch.jpg" alt="Corporate lunch" />
+            <p class="card-meta">Corporate annual day lunch</p>
+          </div>
+          <div class="card">
+            <img src="images/outdoor catering.jpg" alt="Outdoor catering" />
+            <p class="card-meta">Outdoor lawn catering – evening slot</p>
+          </div>
+          <div class="card">
+            <img src="images/Kids' birthday snacks and desserts.jpg" alt="Birthday" />
+            <p class="card-meta">Kids birthday snacks & desserts</p>
+          </div>
+          <div class="card">
+            <img src="images/Puja and housewarming.jpg" alt="Pooja" />
+            <p class="card-meta">Housewarming pooja satvik spread</p>
+          </div>
+          <div class="card">
+            <img src="images/Desert sand sweet counters.jpg" alt="Desserts" />
+            <p class="card-meta">Dessert and sweet counters</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- BLOG / CHEFS -->
+    <section id="blog">
+      <div class="container">
+        <h2 class="section-title">Meet Our Chefs</h2>
+        <p class="section-subtitle">
+          Expert chefs with decades of experience in regional Indian cuisines.
+        </p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3 class="card-title">Chef Arjun</h3>
+            <p>Specialist in North Indian and tandoor, known for rich gravies and kebabs.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Chef Lakshmi</h3>
+            <p>Focuses on South Indian temple food, satvik and traditional festival menus.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Chef Rahim</h3>
+            <p>Expert in Hyderabadi biryani, haleem and Mughlai delicacies.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Chef Meera</h3>
+            <p>Curates fusion menus combining Indian flavours with global presentations.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Chef Dev</h3>
+            <p>Specializes in Gujarati and Rajasthani thalis with authentic flavours.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Chef Sana</h3>
+            <p>Leads dessert and sweet counters with Indian classics and modern treats.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="container">
+        <h2 class="section-title">Client Reviews</h2>
+        <p class="section-subtitle">
+          Feedback from recent events, synced with admin review management.
+        </p>
+        <div id="reviewsList" class="grid grid-3"></div>
+
+        <form id="reviewForm" style="margin-top:2rem;">
+          <div class="grid grid-2">
+            <div class="input-group">
+              <label for="review_name">Your Name</label>
+              <input type="text" id="review_name" required />
+            </div>
+            <div class="input-group">
+              <label for="review_rating">Rating (1–5)</label>
+              <select id="review_rating" required>
+                <option value="">Select</option>
+                <option value="5">5 – Excellent</option>
+                <option value="4">4 – Very Good</option>
+                <option value="3">3 – Good</option>
+                <option value="2">2 – Average</option>
+                <option value="1">1 – Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="review_message">Feedback</label>
+            <textarea id="review_message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RESERVATION FORM -->
+    <section id="reservation">
+      <div class="container">
+        <h2 class="section-title">Catering Reservation</h2>
+        <p class="section-subtitle">
+          Share your event details and preferred time; the team will confirm and assign a catering plan.
+        </p>
+
+        <div class="grid grid-2">
+          <form id="reservationForm">
+            <div class="input-group">
+              <label for="res_name">Full Name</label>
+              <input type="text" id="res_name" required />
+            </div>
+            <div class="input-group">
+              <label for="res_phone">Phone</label>
+              <input type="tel" id="res_phone" required />
+            </div>
+            <div class="input-group">
+              <label for="res_email">Email</label>
+              <input type="email" id="res_email" />
+            </div>
+            <div class="input-group">
+              <label for="res_date">Event Date</label>
+              <input type="date" id="res_date" required />
+            </div>
+            <div class="input-group">
+              <label for="res_slot">Preferred Time Slot</label>
+              <select id="res_slot" required></select>
+            </div>
+            <div class="input-group">
+              <label for="res_guests">Number of Guests</label>
+              <input type="number" id="res_guests" min="20" value="50" required />
+            </div>
+            <div class="input-group">
+              <label for="res_type">Event Type</label>
+              <select id="res_type">
+                <option>Wedding</option>
+                <option>Engagement</option>
+                <option>Pooja / Housewarming</option>
+                <option>Birthday</option>
+                <option>Corporate Event</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="res_message">Additional Notes</label>
+              <textarea id="res_message" placeholder="Mention cuisine preference, veg/non-veg, budget, etc."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Reservation</button>
+          </form>
+
+          <!-- SUMMARY PANEL (auto filled from menu selections) -->
+          <div class="card summary-panel" id="reservationSummary">
+            <h3 class="card-title">Selected Menu Summary</h3>
+            <p class="card-meta">Items added from menu page will appear here.</p>
+            <div id="summaryItems" style="margin-top:0.75rem;"></div>
+            <hr style="margin:0.75rem 0;" />
+            <p><strong>Estimated Total:</strong> <span id="summaryTotal">₹0</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Catering.in – Authentic Indian Catering Platform.
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="config.js"></script>
+</body>
+</html>
